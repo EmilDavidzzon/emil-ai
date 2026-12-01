@@ -1,0 +1,58 @@
+{"id": "seed-000", "category": "lookup", "prompt": "What's the capital of Australia?"}
+{"id": "seed-001", "category": "lookup", "prompt": "How many bones are in the adult human body?"}
+{"id": "seed-002", "category": "lookup", "prompt": "Who wrote 'The Wealth of Nations' and when was it published?"}
+{"id": "seed-003", "category": "lookup", "prompt": "What does EBITDA stand for?"}
+{"id": "seed-004", "category": "chat", "prompt": "hi! how's it going?"}
+{"id": "seed-005", "category": "chat", "prompt": "Give me three ideas for a rainy Sunday in Milan."}
+{"id": "seed-006", "category": "chat", "prompt": "I have an interview tomorrow and I'm nervous. Any quick tips to calm down?"}
+{"id": "seed-007", "category": "rewrite", "prompt": "Rewrite this to sound friendlier: 'We need the report by Friday. No exceptions.'"}
+{"id": "seed-008", "category": "rewrite", "prompt": "Fix the grammar: 'Me and him goes to the store yesterday and buyed three apple.'"}
+{"id": "seed-009", "category": "rewrite", "prompt": "Make this LinkedIn post shorter and less cringe: 'Thrilled and humbled beyond words to announce that after an incredible journey of growth, I have accepted a position as Junior Analyst. Grateful for everyone who believed in me!'"}
+{"id": "seed-010", "category": "translate", "prompt": "Translate into Italian: 'Could you tell me where the nearest pharmacy is?'"}
+{"id": "seed-011", "category": "translate", "prompt": "Översätt till engelska: 'Jag har bokat ett möte med handledaren på torsdag eftermiddag.'"}
+{"id": "seed-012", "category": "summarize", "prompt": "Summarize the idea of opportunity cost in one sentence."}
+{"id": "seed-013", "category": "summarize", "prompt": "Explain what a Bloomberg terminal is to someone who has never worked in finance, in under 80 words."}
+{"id": "seed-014", "category": "creative", "prompt": "Write a four-line poem about Milan in winter."}
+{"id": "seed-015", "category": "creative", "prompt": "Come up with five names for a student consulting club focused on sustainability."}
+{"id": "seed-016", "category": "creative", "prompt": "Write a short, funny out-of-office email reply."}
+{"id": "seed-017", "category": "code_easy", "prompt": "Write a Python function that checks whether a string is a palindrome, ignoring case and spaces."}
+{"id": "seed-018", "category": "code_easy", "prompt": "How do I read a CSV file into a pandas DataFrame and show the first 10 rows?"}
+{"id": "seed-019", "category": "code_easy", "prompt": "What's the difference between a list and a tuple in Python?"}
+{"id": "seed-020", "category": "code_easy", "prompt": "Write a regex that matches Swedish postal codes like '223 50' or '22350'."}
+{"id": "seed-021", "category": "sql", "prompt": "Write a SQL query that returns the top 5 customers by total order amount from tables customers(id, name) and orders(id, customer_id, amount)."}
+{"id": "seed-022", "category": "sql", "prompt": "Write a SQL query that finds customers whose spend dropped more than 30% quarter over quarter, given orders(customer_id, ordered_at, amount)."}
+{"id": "seed-023", "category": "code_hard", "prompt": "I have a Next.js API route that streams responses, but on Vercel the stream sometimes stops halfway with no error. Walk me through how you'd debug it and what the likely causes are."}
+{"id": "seed-024", "category": "code_hard", "prompt": "Design a rate limiter for an API that allows 100 requests per user per minute across 5 server instances. Compare token bucket vs sliding window log, discuss trade-offs and failure modes, and give a Redis-based implementation in Python."}
+{"id": "seed-025", "category": "code_hard", "prompt": "This function is supposed to merge overlapping intervals but fails on some inputs. Find the bug and fix it, then explain why it failed.\n```python\ndef merge(intervals):\n    intervals.sort()\n    out = [intervals[0]]\n    for s, e in intervals[1:]:\n        if s < out[-1][1]:\n            out[-1][1] = e\n        else:\n            out.append([s, e])\n    return out\n```"}
+{"id": "seed-026", "category": "code_hard", "prompt": "Refactor this into clean, testable code and explain each change:\n```js\nfunction p(d){let r=[];for(let i=0;i<d.length;i++){if(d[i].a>18&&d[i].c=='SE'){r.push({n:d[i].f+' '+d[i].l,e:d[i].m.toLowerCase()})}}return r.sort((x,y)=>x.n>y.n?1:-1)}\n```"}
+{"id": "seed-027", "category": "code_hard", "prompt": "Implement an LRU cache in TypeScript with O(1) get and put, generic key and value types, and unit tests covering eviction order."}
+{"id": "seed-028", "category": "math_easy", "prompt": "What is 15% of 240?"}
+{"id": "seed-029", "category": "math_easy", "prompt": "If I invest 10,000 SEK at 5% annual interest compounded yearly, how much do I have after 3 years?"}
+{"id": "seed-030", "category": "math_easy", "prompt": "Solve for x: 3x + 7 = 22."}
+{"id": "seed-031", "category": "math_hard", "prompt": "Prove that the square root of 2 is irrational."}
+{"id": "seed-032", "category": "math_hard", "prompt": "Derive the formula for the variance of the sum of two correlated random variables, then show what happens to portfolio variance as you add n equally weighted assets with identical variance and pairwise correlation rho."}
+{"id": "seed-033", "category": "math_hard", "prompt": "A fair coin is flipped until two heads appear in a row. What is the expected number of flips? Show the derivation."}
+{"id": "seed-034", "category": "math_hard", "prompt": "Prove that the OLS estimator is unbiased under the Gauss-Markov assumptions, and explain which assumption fails with omitted variable bias."}
+{"id": "seed-035", "category": "stats", "prompt": "What's the difference between a confidence interval and a credible interval?"}
+{"id": "seed-036", "category": "stats", "prompt": "I ran an A/B test: control 480 conversions out of 10,000, treatment 540 out of 10,000. Is the difference significant at 5%? Show the test."}
+{"id": "seed-037", "category": "stats", "prompt": "My client measured 30 students at three time points and wants to know if a tutoring program helped. Some students miss a time point. What model would you recommend and why? Compare a mixed-effects model with repeated-measures ANOVA."}
+{"id": "seed-038", "category": "stats", "prompt": "Explain the bias-variance trade-off with a concrete example using polynomial regression."}
+{"id": "seed-039", "category": "stats", "prompt": "When should I use a random forest instead of gradient boosting? Give practical guidance."}
+{"id": "seed-040", "category": "stats", "prompt": "My logistic regression has perfect separation on one feature and the coefficients blow up. What's happening and what are my options?"}
+{"id": "seed-041", "category": "analysis", "prompt": "Compare the business models of Spotify and Netflix in terms of unit economics and content costs."}
+{"id": "seed-042", "category": "analysis", "prompt": "A coffee chain's revenue grew 12% but profit fell 8%. List the most likely explanations and what data you'd check for each."}
+{"id": "seed-043", "category": "analysis", "prompt": "Explain why the sky is blue."}
+{"id": "seed-044", "category": "analysis", "prompt": "Explain how a central bank raising interest rates affects inflation, step by step."}
+{"id": "seed-045", "category": "strategy", "prompt": "A mid-sized Swedish furniture retailer is losing share to IKEA and online players. Build a structured recommendation: diagnose the problem, give three strategic options, evaluate trade-offs, and recommend one with a 12-month plan."}
+{"id": "seed-046", "category": "strategy", "prompt": "Estimate the market size for e-scooter rentals in Milan. Walk through your assumptions like in a consulting case interview."}
+{"id": "seed-047", "category": "strategy", "prompt": "Should a startup with 8 months of runway raise a bridge round or cut costs to reach profitability? Lay out the decision criteria and what would change your answer."}
+{"id": "seed-048", "category": "design", "prompt": "Design the data architecture for a startup that wants to track user events from a mobile app and run weekly cohort retention analysis. Must handle 50M events/month, stay under $500/month, and be maintainable by one data engineer. Compare at least two designs."}
+{"id": "seed-049", "category": "writing", "prompt": "Write a cover letter opening paragraph for a data analyst internship at a fintech in Stockholm. Keep it specific and not generic."}
+{"id": "seed-050", "category": "writing", "prompt": "Draft a polite email to a professor asking for a two-week extension on a thesis chapter because of a family matter."}
+{"id": "seed-051", "category": "writing", "prompt": "Write a 300-word explainer on why model routing can cut LLM costs, aimed at a non-technical manager."}
+{"id": "seed-052", "category": "tricky", "prompt": "How many r's are in the word 'strawberry'?"}
+{"id": "seed-053", "category": "tricky", "prompt": "Which is larger, 9.11 or 9.9?"}
+{"id": "seed-054", "category": "tricky", "prompt": "A bat and a ball cost $1.10 in total. The bat costs $1.00 more than the ball. How much does the ball cost?"}
+{"id": "seed-055", "category": "tricky", "prompt": "I have 3 apples, eat 2, then buy a dozen more and give away half of what I have. How many do I have?"}
+{"id": "seed-056", "category": "tricky", "prompt": "Is it true that we only use 10% of our brains? Answer briefly and say what the evidence shows."}
+{"id": "seed-057", "category": "tricky", "prompt": "Kan du förklara varför ränteläget påverkar bostadspriserna i Sverige, kort och enkelt?"}

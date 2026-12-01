@@ -1,0 +1,116 @@
+@import "tailwindcss";
+
+/* Design tokens. Cool Nordic paper and blue-black ink; the only saturated colors
+   are the three model tiers, so color always means "which model". */
+@theme {
+  --color-paper: #f2f4f1;
+  --color-surface: #ffffff;
+  --color-ink: #18202b;
+  --color-muted: #5b6470;
+  --color-rule: #d6dbd4;
+  --color-haiku: #1f7f59;
+  --color-haiku-soft: #dcefe6;
+  --color-sonnet: #a26f0c;
+  --color-sonnet-soft: #f4e9d2;
+  --color-opus: #5a3ea6;
+  --color-opus-soft: #e7e1f5;
+  --color-danger: #b3261e;
+
+  --font-sans: "Schibsted Grotesk Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Newsreader Variable", Georgia, serif;
+}
+
+/* Unlayered CSS would beat Tailwind utilities, so base styles live in a layer. */
+@layer base {
+html {
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-feature-settings: "ss01";
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Proportional lining figures: this face's tabular set pads "." and "," too widely. */
+.num {
+  font-variant-numeric: lining-nums;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-ink);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* Answers are read, not scanned: serif, generous leading, short measure. */
+.answer {
+  font-family: var(--font-serif);
+  font-size: 1.0625rem;
+  line-height: 1.65;
+  max-width: 68ch;
+}
+.answer > * + * {
+  margin-top: 0.8em;
+}
+.answer h1,
+.answer h2,
+.answer h3 {
+  font-family: var(--font-sans);
+  font-weight: 650;
+  line-height: 1.25;
+  margin-top: 1.4em;
+}
+.answer h1 { font-size: 1.3rem; }
+.answer h2 { font-size: 1.15rem; }
+.answer h3 { font-size: 1.05rem; }
+.answer ul { list-style: disc; padding-left: 1.3em; }
+.answer ol { list-style: decimal; padding-left: 1.4em; }
+.answer li + li { margin-top: 0.25em; }
+.answer a { text-decoration: underline; text-underline-offset: 2px; }
+.answer strong { font-weight: 650; }
+.answer blockquote {
+  border-left: 3px solid var(--color-rule);
+  padding-left: 1em;
+  color: var(--color-muted);
+}
+.answer code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.85em;
+  background: #e6eae4;
+  padding: 0.1em 0.35em;
+  border-radius: 4px;
+}
+.answer pre {
+  background: var(--color-ink);
+  color: #eef1ec;
+  padding: 1em 1.1em;
+  border-radius: 8px;
+  overflow-x: auto;
+  font-size: 0.85rem;
+  line-height: 1.5;
+}
+.answer pre code {
+  background: none;
+  padding: 0;
+  font-size: inherit;
+}
+.answer table {
+  border-collapse: collapse;
+  font-family: var(--font-sans);
+  font-size: 0.9rem;
+}
+.answer th,
+.answer td {
+  border-bottom: 1px solid var(--color-rule);
+  padding: 0.4em 0.8em 0.4em 0;
+  text-align: left;
+}
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

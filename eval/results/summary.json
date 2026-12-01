@@ -1,0 +1,9 @@
+{
+  "status": "pending",
+  "generated_at": null,
+  "n_prompts": 0,
+  "judge_model": null,
+  "quality_definition": "Share of prompts where the routed model's answer was judged at least as good as Opus's answer (blind, pairwise, both orders).",
+  "strategies": [],
+  "headline": null
+}

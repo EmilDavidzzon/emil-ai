@@ -1,0 +1,10 @@
+node_modules
+.next
+.env
+.env.local
+*.tsbuildinfo
+next-env.d.ts
+eval/.venv
+eval/__pycache__
+eval/data/runs
+eval/data/*.batch.json
