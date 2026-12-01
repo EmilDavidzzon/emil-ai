@@ -1,9 +1,425 @@
 {
-  "status": "pending",
-  "generated_at": null,
-  "n_prompts": 0,
-  "judge_model": null,
-  "quality_definition": "Share of prompts where the routed model's answer was judged at least as good as Opus's answer (blind, pairwise, both orders).",
-  "strategies": [],
-  "headline": null
+  "status": "done",
+  "generated_at": "2026-12-01T19:17:50+00:00",
+  "n_prompts": 58,
+  "judge_model": "claude-opus-5-5",
+  "criterion": "material",
+  "quality_definition": "Share of prompts where the routed model's answer was not materially worse than Opus's: a judge picks a winner only for correctness or for substance the user needs, and treats differences in style, length or formatting as a tie (blind, pairwise, both orders).",
+  "router_version": "trained-2026-12-01-n58",
+  "strategies": [
+    {
+      "key": "always_haiku",
+      "name": "Always Haiku",
+      "quality": 0.7414,
+      "cost_rel": 0.0223,
+      "mix": {
+        "0": 1.0,
+        "1": 0.0,
+        "2": 0.0
+      },
+      "quality_ci": [
+        0.6207,
+        0.8448
+      ],
+      "cost_rel_ci": [
+        0.0197,
+        0.0253
+      ]
+    },
+    {
+      "key": "always_sonnet",
+      "name": "Always Sonnet",
+      "quality": 0.931,
+      "cost_rel": 0.395,
+      "mix": {
+        "0": 0.0,
+        "1": 1.0,
+        "2": 0.0
+      },
+      "quality_ci": [
+        0.8621,
+        0.9828
+      ],
+      "cost_rel_ci": [
+        0.3685,
+        0.4228
+      ]
+    },
+    {
+      "key": "always_opus",
+      "name": "Always Opus",
+      "quality": 1.0,
+      "cost_rel": 1.0,
+      "mix": {
+        "0": 0.0,
+        "1": 0.0,
+        "2": 1.0
+      }
+    },
+    {
+      "key": "rules",
+      "name": "Rules",
+      "quality": 0.8793,
+      "cost_rel": 0.4423,
+      "mix": {
+        "0": 0.5517,
+        "1": 0.3793,
+        "2": 0.069
+      },
+      "quality_ci": [
+        0.7931,
+        0.9483
+      ],
+      "cost_rel_ci": [
+        0.2949,
+        0.5943
+      ]
+    },
+    {
+      "key": "classifier",
+      "name": "Classifier (trained)",
+      "quality": 0.9138,
+      "cost_rel": 0.367,
+      "mix": {
+        "0": 0.1207,
+        "1": 0.8793,
+        "2": 0.0
+      },
+      "quality_ci": [
+        0.8276,
+        0.9828
+      ],
+      "cost_rel_ci": [
+        0.3288,
+        0.4052
+      ]
+    },
+    {
+      "key": "llm",
+      "name": "LLM router",
+      "quality": 0.8966,
+      "cost_rel": 0.486,
+      "mix": {
+        "0": 0.569,
+        "1": 0.3793,
+        "2": 0.0517
+      },
+      "quality_ci": [
+        0.8103,
+        0.9655
+      ],
+      "cost_rel_ci": [
+        0.3329,
+        0.6324
+      ]
+    },
+    {
+      "key": "oracle",
+      "name": "Oracle",
+      "quality": 1.0,
+      "cost_rel": 0.3432,
+      "mix": {
+        "0": 0.7414,
+        "1": 0.2069,
+        "2": 0.0517
+      },
+      "quality_ci": [
+        1.0,
+        1.0
+      ],
+      "cost_rel_ci": [
+        0.2152,
+        0.4821
+      ]
+    }
+  ],
+  "headline": {
+    "name": "trained classifier",
+    "cost_saved": 0.633,
+    "quality": 0.9138,
+    "quality_ci": [
+      0.8276,
+      0.9828
+    ]
+  },
+  "criteria": {
+    "material": {
+      "quality_definition": "Share of prompts where the routed model's answer was not materially worse than Opus's: a judge picks a winner only for correctness or for substance the user needs, and treats differences in style, length or formatting as a tie (blind, pairwise, both orders).",
+      "strategies": [
+        {
+          "key": "always_haiku",
+          "name": "Always Haiku",
+          "quality": 0.7414,
+          "cost_rel": 0.0223,
+          "mix": {
+            "0": 1.0,
+            "1": 0.0,
+            "2": 0.0
+          },
+          "quality_ci": [
+            0.6207,
+            0.8448
+          ],
+          "cost_rel_ci": [
+            0.0197,
+            0.0253
+          ]
+        },
+        {
+          "key": "always_sonnet",
+          "name": "Always Sonnet",
+          "quality": 0.931,
+          "cost_rel": 0.395,
+          "mix": {
+            "0": 0.0,
+            "1": 1.0,
+            "2": 0.0
+          },
+          "quality_ci": [
+            0.8621,
+            0.9828
+          ],
+          "cost_rel_ci": [
+            0.3685,
+            0.4228
+          ]
+        },
+        {
+          "key": "always_opus",
+          "name": "Always Opus",
+          "quality": 1.0,
+          "cost_rel": 1.0,
+          "mix": {
+            "0": 0.0,
+            "1": 0.0,
+            "2": 1.0
+          }
+        },
+        {
+          "key": "rules",
+          "name": "Rules",
+          "quality": 0.8793,
+          "cost_rel": 0.4423,
+          "mix": {
+            "0": 0.5517,
+            "1": 0.3793,
+            "2": 0.069
+          },
+          "quality_ci": [
+            0.7931,
+            0.9483
+          ],
+          "cost_rel_ci": [
+            0.2949,
+            0.5943
+          ]
+        },
+        {
+          "key": "classifier",
+          "name": "Classifier (trained)",
+          "quality": 0.9138,
+          "cost_rel": 0.367,
+          "mix": {
+            "0": 0.1207,
+            "1": 0.8793,
+            "2": 0.0
+          },
+          "quality_ci": [
+            0.8276,
+            0.9828
+          ],
+          "cost_rel_ci": [
+            0.3288,
+            0.4052
+          ]
+        },
+        {
+          "key": "llm",
+          "name": "LLM router",
+          "quality": 0.8966,
+          "cost_rel": 0.486,
+          "mix": {
+            "0": 0.569,
+            "1": 0.3793,
+            "2": 0.0517
+          },
+          "quality_ci": [
+            0.8103,
+            0.9655
+          ],
+          "cost_rel_ci": [
+            0.3329,
+            0.6324
+          ]
+        },
+        {
+          "key": "oracle",
+          "name": "Oracle",
+          "quality": 1.0,
+          "cost_rel": 0.3432,
+          "mix": {
+            "0": 0.7414,
+            "1": 0.2069,
+            "2": 0.0517
+          },
+          "quality_ci": [
+            1.0,
+            1.0
+          ],
+          "cost_rel_ci": [
+            0.2152,
+            0.4821
+          ]
+        }
+      ],
+      "headline": {
+        "name": "trained classifier",
+        "cost_saved": 0.633,
+        "quality": 0.9138,
+        "quality_ci": [
+          0.8276,
+          0.9828
+        ]
+      }
+    },
+    "strict": {
+      "quality_definition": "Share of prompts where the routed model's answer was judged at least as good as Opus's answer, with a winner picked on any difference (blind, pairwise, both orders).",
+      "strategies": [
+        {
+          "key": "always_haiku",
+          "name": "Always Haiku",
+          "quality": 0.3103,
+          "cost_rel": 0.0223,
+          "mix": {
+            "0": 1.0,
+            "1": 0.0,
+            "2": 0.0
+          },
+          "quality_ci": [
+            0.1897,
+            0.431
+          ],
+          "cost_rel_ci": [
+            0.0197,
+            0.0253
+          ]
+        },
+        {
+          "key": "always_sonnet",
+          "name": "Always Sonnet",
+          "quality": 0.6207,
+          "cost_rel": 0.395,
+          "mix": {
+            "0": 0.0,
+            "1": 1.0,
+            "2": 0.0
+          },
+          "quality_ci": [
+            0.4828,
+            0.7414
+          ],
+          "cost_rel_ci": [
+            0.3685,
+            0.4228
+          ]
+        },
+        {
+          "key": "always_opus",
+          "name": "Always Opus",
+          "quality": 1.0,
+          "cost_rel": 1.0,
+          "mix": {
+            "0": 0.0,
+            "1": 0.0,
+            "2": 1.0
+          }
+        },
+        {
+          "key": "rules",
+          "name": "Rules",
+          "quality": 0.4655,
+          "cost_rel": 0.4423,
+          "mix": {
+            "0": 0.5517,
+            "1": 0.3793,
+            "2": 0.069
+          },
+          "quality_ci": [
+            0.3276,
+            0.5866
+          ],
+          "cost_rel_ci": [
+            0.2949,
+            0.5943
+          ]
+        },
+        {
+          "key": "classifier",
+          "name": "Classifier (trained)",
+          "quality": 0.6207,
+          "cost_rel": 0.367,
+          "mix": {
+            "0": 0.1207,
+            "1": 0.8793,
+            "2": 0.0
+          },
+          "quality_ci": [
+            0.4828,
+            0.7414
+          ],
+          "cost_rel_ci": [
+            0.3288,
+            0.4052
+          ]
+        },
+        {
+          "key": "llm",
+          "name": "LLM router",
+          "quality": 0.4483,
+          "cost_rel": 0.486,
+          "mix": {
+            "0": 0.569,
+            "1": 0.3793,
+            "2": 0.0517
+          },
+          "quality_ci": [
+            0.3276,
+            0.569
+          ],
+          "cost_rel_ci": [
+            0.3329,
+            0.6324
+          ]
+        },
+        {
+          "key": "oracle",
+          "name": "Oracle",
+          "quality": 1.0,
+          "cost_rel": 0.7784,
+          "mix": {
+            "0": 0.3103,
+            "1": 0.3621,
+            "2": 0.3276
+          },
+          "quality_ci": [
+            1.0,
+            1.0
+          ],
+          "cost_rel_ci": [
+            0.6405,
+            0.8739
+          ]
+        }
+      ],
+      "headline": {
+        "name": "trained classifier",
+        "cost_saved": 0.633,
+        "quality": 0.6207,
+        "quality_ci": [
+          0.4828,
+          0.7414
+        ]
+      }
+    }
+  }
 }

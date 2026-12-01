@@ -114,3 +114,59 @@ def usage_dict(msg: Any) -> dict[str, int]:
         "cache_read_input_tokens": u.cache_read_input_tokens or 0,
         "cache_creation_input_tokens": u.cache_creation_input_tokens or 0,
     }
+
+
+# Judging criteria (see judge.py). Rows written before the criterion existed used
+# the strict prompt, so a row without one counts as strict.
+CRITERIA = ("material", "strict")
+
+
+def criterion_of(judgment: dict[str, Any]) -> str:
+    return judgment.get("criterion", "strict")
+
+
+def build_labels(
+    judgments: list[dict[str, Any]], prompt_ids: Iterable[str], judge_model: str, criterion: str
+) -> tuple[list[dict[str, Any]], dict[tuple[str, int], list[float]]]:
+    """Labels from one judge model and one criterion only.
+
+    A cheap tier is "as good as Opus" when its score averaged over both orders is
+    >= 0.5. A prompt gets a label only when both cheap tiers have both orders.
+    Returns (labels, scores per (prompt, tier) pair).
+    """
+    by_pair: dict[tuple[str, int], list[float]] = {}
+    for j in judgments:
+        if j["judge_model"] == judge_model and criterion_of(j) == criterion:
+            by_pair.setdefault((j["id"], j["tier"]), []).append(j["cheap_score"])
+
+    labels = []
+    for pid in prompt_ids:
+        ok = {2: True}
+        scores = {}
+        complete = True
+        for tier in (0, 1):
+            s = by_pair.get((pid, tier))
+            if not s or len(s) < 2:
+                complete = False
+                break
+            scores[tier] = sum(s) / len(s)
+            ok[tier] = scores[tier] >= 0.5
+        if not complete:
+            continue
+        labels.append(
+            {
+                "id": pid,
+                "ok": {str(k): v for k, v in ok.items()},
+                "scores": {str(k): v for k, v in scores.items()},
+                "min_tier": 0 if ok[0] else 1 if ok[1] else 2,
+                "judge_model": judge_model,
+                "criterion": criterion,
+            }
+        )
+    return labels, by_pair
+
+
+def order_disagreement(by_pair: dict[tuple[str, int], list[float]]) -> tuple[int, int]:
+    """(pairs whose two orders disagree, pairs judged in both orders)."""
+    complete = [s for s in by_pair.values() if len(s) == 2]
+    return sum(1 for s in complete if s[0] != s[1]), len(complete)

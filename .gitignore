@@ -8,3 +8,6 @@ eval/.venv
 eval/__pycache__
 eval/data/runs
 eval/data/*.batch.json
+
+# macOS
+.DS_Store

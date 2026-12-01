@@ -2,15 +2,19 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { extractFeatures } from "./features";
 import { routeByRules } from "./rules";
-import { routeByClassifier } from "./classifier";
+import { routeByClassifier, type RouterWeights } from "./classifier";
+// A frozen copy of the hand-set weights, so retraining weights.json can't break these tests.
+import priorWeights from "./prior-weights.json";
 import { chooseWithCache, route } from "./index";
 import { costUsd } from "../models";
+
+const PRIOR = priorWeights as RouterWeights;
 
 test("simple prompts go to Haiku under both routers", () => {
   for (const p of ["What's the capital of Australia?", "Translate 'good morning' into Italian", "hi!"]) {
     const f = extractFeatures(p);
     assert.equal(routeByRules(f).tier, 0, `rules: ${p}`);
-    assert.equal(routeByClassifier(f).tier, 0, `classifier: ${p}`);
+    assert.equal(routeByClassifier(f, PRIOR).tier, 0, `classifier: ${p}`);
   }
 });
 

@@ -15,12 +15,14 @@ interface Summary {
   quality_definition: string;
   strategies: Strategy[];
   headline: { name: string; cost_saved: number; quality: number; quality_ci: [number, number] } | null;
+  criteria?: Record<string, { quality_definition: string; strategies: Strategy[] }>;
 }
 
 export default async function ResultsPage() {
   const viewer = await getViewer().catch(() => null);
   const s = summary as unknown as Summary;
   const done = s.status === "done" && s.strategies.length > 0;
+  const strict = s.criteria?.strict;
 
   return (
     <>
@@ -46,38 +48,23 @@ export default async function ResultsPage() {
             <section className="mt-12 rounded-2xl border border-rule bg-surface p-5 sm:p-6">
               <FrontierChart strategies={s.strategies} />
             </section>
-            <section className="mt-8 overflow-x-auto">
-              <table className="num w-full min-w-[560px] text-left text-sm">
-                <thead className="text-muted">
-                  <tr className="border-b border-rule">
-                    <th className="py-2 pr-4 font-medium">Strategy</th>
-                    <th className="py-2 pr-4 font-medium">Cost vs Opus</th>
-                    <th className="py-2 pr-4 font-medium">As good as Opus</th>
-                    <th className="py-2 font-medium">Model mix (Haiku / Sonnet / Opus)</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {s.strategies.map((st) => (
-                    <tr key={st.key} className="border-b border-rule">
-                      <td className="py-2 pr-4">{st.name}</td>
-                      <td className="py-2 pr-4">{pct(st.cost_rel)}</td>
-                      <td className="py-2 pr-4">
-                        {pct(st.quality)}
-                        {st.quality_ci && (
-                          <span className="text-muted">
-                            {" "}
-                            ({pct(st.quality_ci[0])} to {pct(st.quality_ci[1])})
-                          </span>
-                        )}
-                      </td>
-                      <td className="py-2">
-                        {st.mix ? [0, 1, 2].map((t) => pct(st.mix?.[String(t)] ?? 0)).join(" / ") : ""}
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
+            <section className="mt-8">
+              <StrategyTable strategies={s.strategies} />
             </section>
+            {strict && strict.strategies.length > 0 && (
+              <section className="mt-16">
+                <h2 className="text-xl font-semibold tracking-tight">How much the definition of good enough matters</h2>
+                <p className="mt-3 max-w-2xl leading-relaxed text-muted">
+                  The table above counts a cheaper answer as good enough unless it is materially worse than Opus&apos;s:
+                  wrong where Opus is right, or missing something the user needs. Differences in style, length or
+                  formatting count as a tie. Below, the same answers are judged strictly: the judge picks a winner on
+                  any difference.
+                </p>
+                <div className="mt-5">
+                  <StrategyTable strategies={strict.strategies} />
+                </div>
+              </section>
+            )}
           </>
         ) : (
           <div className="mt-10 max-w-2xl rounded-2xl border border-dashed border-rule p-6 leading-relaxed text-muted">
@@ -104,6 +91,43 @@ export default async function ResultsPage() {
         </section>
       </main>
     </>
+  );
+}
+
+function StrategyTable({ strategies }: { strategies: Strategy[] }) {
+  return (
+    <div className="overflow-x-auto">
+      <table className="num w-full min-w-[560px] text-left text-sm">
+        <thead className="text-muted">
+          <tr className="border-b border-rule">
+            <th className="py-2 pr-4 font-medium">Strategy</th>
+            <th className="py-2 pr-4 font-medium">Cost vs Opus</th>
+            <th className="py-2 pr-4 font-medium">As good as Opus</th>
+            <th className="py-2 font-medium">Model mix (Haiku / Sonnet / Opus)</th>
+          </tr>
+        </thead>
+        <tbody>
+          {strategies.map((st) => (
+            <tr key={st.key} className="border-b border-rule">
+              <td className="py-2 pr-4">{st.name}</td>
+              <td className="py-2 pr-4">{pct(st.cost_rel)}</td>
+              <td className="py-2 pr-4">
+                {pct(st.quality)}
+                {st.quality_ci && (
+                  <span className="text-muted">
+                    {" "}
+                    ({pct(st.quality_ci[0])} to {pct(st.quality_ci[1])})
+                  </span>
+                )}
+              </td>
+              <td className="py-2">
+                {st.mix ? [0, 1, 2].map((t) => pct(st.mix?.[String(t)] ?? 0)).join(" / ") : ""}
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
   );
 }
 

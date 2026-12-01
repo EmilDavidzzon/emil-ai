@@ -48,16 +48,55 @@ Dropping from Opus to Sonnet costs seven times more than staying. Dropping to Ha
 ## How quality is measured
 
 1. `run_models.py`: every eval prompt is answered by Haiku, Sonnet and Opus (Message Batches API, half price).
-2. `judge.py`: a judge model compares each cheaper answer with Opus's, blind, in both orders to cancel position bias. A cheaper answer counts as "as good as Opus" if it doesn't lose on balance. Each prompt's label is the cheapest model that was good enough.
+2. `judge.py`: a judge model compares each cheaper answer with Opus's, blind, in both orders to cancel position bias. A cheaper answer counts as "as good as Opus" if it doesn't lose on balance. Each prompt's label is the cheapest model that was good enough. `--criterion material` (the default) only picks a winner for correctness or missing substance; `--criterion strict` picks one on any difference.
 3. `agreement.py`: you hand-label a random sample and get raw agreement and Cohen's kappa against the judge.
-4. `train_router.py`: 5-fold cross-validation, threshold sweep on the held-out predictions, refit on all data, write `lib/router/weights.json`.
+4. `train_router.py`: picks the regularization strength by cross-validated log loss, sweeps thresholds on the held-out predictions, refits on all data, and writes `lib/router/weights.json` if the result beats always-Sonnet (or with `--force-write`).
 5. `analyze.py`: cost and quality for every strategy with 95% bootstrap intervals, quality by prompt category, `results/summary.json` for the results page and `results/frontier.png` for this README.
 
-Quality is "share of prompts where the routed answer was judged at least as good as Opus's". Cost is the real token cost of the routed answers, including the LLM router's own calls, relative to always using Opus.
+Quality is "share of prompts where the routed answer was judged at least as good as Opus's", reported under both criteria on the same answers. Cost is the real token cost of the routed answers, including the LLM router's own calls, relative to always using Opus.
 
 ## Results
 
-The evaluation hasn't been run yet. After running it, paste the table printed by `analyze.py` here along with `eval/results/frontier.png`.
+From `analyze.py` on 58 judged seed prompts (judge: Opus 5.5, blind, both orders). Intervals are 95% bootstrap intervals. "Classifier (trained)" is the router the site runs, scored on cross-validated predictions, so never on a prompt it was trained on.
+
+### Good enough = not materially worse than Opus (headline)
+
+A cheaper answer counts as good enough unless it's wrong where Opus is right, or misses something the user needs. Differences in style, length or formatting count as a tie.
+
+| Strategy | Cost vs Opus | As good as Opus | 95% CI |
+|---|---:|---:|---|
+| Always Haiku | 2.2% | 74.1% | 62% to 84% |
+| Always Sonnet | 39.5% | 93.1% | 86% to 98% |
+| Always Opus | 100.0% | 100.0% |  |
+| Rules | 44.2% | 87.9% | 79% to 95% |
+| Classifier (trained) | 36.7% | 91.4% | 83% to 98% |
+| LLM router | 48.6% | 89.7% | 81% to 97% |
+| Oracle | 34.3% | 100.0% | 100% to 100% |
+
+![Cost vs quality for each routing strategy](eval/results/frontier.png)
+
+### Good enough = strict parity with Opus
+
+Same answers, but the judge picks a winner on any difference.
+
+| Strategy | Cost vs Opus | As good as Opus | 95% CI |
+|---|---:|---:|---|
+| Always Haiku | 2.2% | 31.0% | 19% to 43% |
+| Always Sonnet | 39.5% | 62.1% | 48% to 74% |
+| Always Opus | 100.0% | 100.0% |  |
+| Rules | 44.2% | 46.6% | 33% to 59% |
+| Classifier (trained) | 36.7% | 62.1% | 48% to 74% |
+| LLM router | 48.6% | 44.8% | 33% to 57% |
+| Oracle | 77.8% | 100.0% | 100% to 100% |
+
+### Takeaways
+
+- Haiku 5.5 alone is good enough for 74% of prompts, at 2% of Opus's cost.
+- Perfect routing (the oracle) would cost 34% of always-Opus with no loss in quality. That's the ceiling a router is chasing.
+- Always-Sonnet is a strong baseline: 93% at 40% of the cost. On 58 prompts the trained classifier (91% at 37%) can't be told apart from it; the gap is a single prompt.
+- The hand-written rules and the LLM router both cost more than always-Sonnet and do worse.
+- How you define "good enough" changes everything. Under strict parity with Opus, Haiku matches on 31% of prompts and even perfect routing saves only 22%.
+- Only 3 of 58 prompts needed Opus, so the router can't yet learn when Opus is necessary. The next step is more prompts, especially hard ones.
 
 ## Setup
 
@@ -105,7 +144,7 @@ python run_models.py                                    # answers from all three
 python judge.py                                         # blind pairwise judging -> labels
 (cd .. && npm run -s features -- eval/data/prompts.jsonl > eval/data/features.jsonl)
 python route_llm.py                                     # optional LLM-router baseline
-python train_router.py --target-quality 0.9             # writes lib/router/weights.json
+python train_router.py --target-quality 0.9             # add --force-write to always update lib/router/weights.json
 python analyze.py                                       # writes results/summary.json
 ```
 
@@ -115,6 +154,7 @@ python analyze.py                                       # writes results/summary
 
 - **Judge bias.** An Opus judge may prefer Opus-style answers, which makes the eval conservative about cheaper models. `judge.py --judge-model` lets you rerun with a different judge, and `agreement.py` checks the judge against human labels.
 - **Small data.** With under ~150 labelled prompts the thresholds are noisy. The bootstrap intervals show how much.
+- **Thresholds are tuned where they're scored.** Thresholds are chosen on the same cross-validated predictions they're scored on, so the trained row is slightly optimistic.
 - **Lexical features.** Twelve hand-made features are interpretable and run in the browser, but they miss meaning. Sentence embeddings would be the next step, at the cost of an embedding call per message.
 - **Live savings are estimates.** The live ledger prices the same tokens at Opus rates. Opus might have written a longer or shorter reply. The offline eval measures real answers.
 - **No per-person budget.** Without a database the app can't track spend per person. The hourly message limit lives in server memory, so it resets on restarts and isn't shared between server instances. The Console spend limit is the real cap.

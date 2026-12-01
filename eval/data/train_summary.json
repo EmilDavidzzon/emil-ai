@@ -1,0 +1,44 @@
+{
+  "trained_at": "2026-12-01",
+  "n_prompts": 58,
+  "criterion": "material",
+  "target_quality": 0.9,
+  "folds": 5,
+  "C": 0.1,
+  "cv_log_loss_by_C": {
+    "0.03": {
+      "up": 0.9809,
+      "opus": 0.2115,
+      "total": 1.1924
+    },
+    "0.1": {
+      "up": 0.9603,
+      "opus": 0.2121,
+      "total": 1.1724
+    },
+    "0.3": {
+      "up": 0.9688,
+      "opus": 1.1668,
+      "total": 2.1356
+    },
+    "1": {
+      "up": 1.0165,
+      "opus": 1.1727,
+      "total": 2.1893
+    }
+  },
+  "thresholds": {
+    "up": 0.1,
+    "opus": 0.1
+  },
+  "cv_quality": 0.9138,
+  "cv_cost_rel": 0.367,
+  "always_sonnet": {
+    "quality": 0.931,
+    "cost_rel": 0.395
+  },
+  "beats_always_sonnet": false,
+  "weights_written": true,
+  "forced": true,
+  "version": "trained-2026-12-01-n58"
+}
